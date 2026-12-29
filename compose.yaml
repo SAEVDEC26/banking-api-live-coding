@@ -8,7 +8,7 @@ services:
     ports:
       - "127.0.0.1:8080:8080"          # solo en este equipo
     environment:
-      SPRING_PROFILES_ACTIVE: docker,demo   # docker: JSON, 0.0.0.0, SMTP; demo: datos y usuarios ficticios
+      SPRING_PROFILES_ACTIVE: docker,demo   # docker: JSON, 0.0.0.0; demo: datos y usuarios ficticios
       DB_URL: jdbc:postgresql://postgres:5432/banking   # nombre del servicio, no localhost
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -46,7 +46,8 @@ services:
   mailpit:
     image: axllent/mailpit           # SMTP de prueba: recibe los correos y los muestra, no los envía
     ports:
-      - "127.0.0.1:8025:8025"        # interfaz web; el SMTP (1025) solo dentro de la red de Compose
+      - "127.0.0.1:8025:8025"        # interfaz web
+      - "127.0.0.1:1025:1025"        # SMTP: lo usa la aplicación cuando se ejecuta desde el IDE
 
   rustfs:
     image: rustfs/rustfs:1.0.7         # almacenamiento de objetos compatible con S3 (reemplaza a MinIO)
